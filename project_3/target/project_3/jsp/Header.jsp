@@ -34,18 +34,18 @@
 </head>
 <body>
 	<%
-		UserDTO userDto = (UserDTO) session.getAttribute("user");
+	UserDTO userDto = (UserDTO) session.getAttribute("user");
 
-		boolean userLoggedIn = userDto != null;
+	boolean userLoggedIn = userDto != null;
 
-		String welcomeMsg = "Hi, ";
+	String welcomeMsg = "Hi, ";
 
-		if (userLoggedIn) {
-			String role = (String) session.getAttribute("role");
-			welcomeMsg += userDto.getFirstName() + " (" + role + ")";
-		} else {
-			welcomeMsg += "Guest";
-		}
+	if (userLoggedIn) {
+		String role = (String) session.getAttribute("role");
+		welcomeMsg += userDto.getFirstName() + " (" + role + ")";
+	} else {
+		welcomeMsg += "Guest";
+	}
 	%>
 	<div class="header">
 		<nav class="navbar navbar-expand-lg fixed-top aj"> <a
@@ -63,10 +63,10 @@
 				<a class="nav-link" href="#"> <span class="sr-only">(current)</span>
 				</a>
 				<%
-					if (userLoggedIn) {
+				if (userLoggedIn) {
 				%>
 				<%
-					if (userDto.getRoleId() == RoleDTO.STUDENT) {
+				if (userDto.getRoleId() == RoleDTO.STUDENT) {
 				%>
 				<li class="nav-item dropdown"><a
 					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
@@ -92,8 +92,20 @@
 								class=" fa fa-file-alt"></i>Change Password</a>
 					</div></li>
 				<%
-					} else if (userDto.getRoleId() == RoleDTO.ADMIN) {
+				} else if (userDto.getRoleId() == RoleDTO.ADMIN) {
 				%>
+
+				<li class="nav-item dropdown" style="padding-left: 5px;"><a
+					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+					role="button" data-toggle="dropdown" aria-haspopup="true"
+					aria-expanded="false"> <font style="color: White;">Cart</font>
+				</a>
+					<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<a class="dropdown-item" href="<%=ORSView.CART_CTL%>"><i
+							class="fas fa-user"></i>Add Cart</a> <a class="dropdown-item"
+							href="<%=ORSView.CART_LIST_CTL%>"><i
+							class="fas fa-user-friends"></i>Cart List</a>
+					</div></li>
 
 				<li class="nav-item dropdown" style="padding-left: 5px;"><a
 					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
@@ -209,6 +221,32 @@
 						</a>
 					</div></li>
 
+				<li class="nav-item dropdown" style="padding-left: 5px"><a
+					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+					role="button" data-toggle="dropdown" aria-haspopup="true"
+					aria-expanded="false"> <font style="color: white;">FlightBooking</font>
+				</a>
+					<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<a class="dropdown-item" href="<%=ORSView.FLIGHT_BOOKING_CTL%>"><i
+							class="fa fa-calculator"></i>Add FLightBooking</a> <a
+							class="dropdown-item" href="<%=ORSView.FLIGHT_BOOKING_LIST_CTL%>">
+							<i class="fa fa-sort-amount-down"></i>FlightBooking List
+						</a>
+					</div></li>
+
+				<li class="nav-item dropdown" style="padding-left: 5px"><a
+					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+					role="button" data-toggle="dropdown" aria-haspopup="true"
+					aria-expanded="false"> <font style="color: white;">Book</font>
+				</a>
+					<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<a class="dropdown-item" href="<%=ORSView.BOOK_CTL%>"><i
+							class="fa fa-calculator"></i>Add Book</a> <a class="dropdown-item"
+							href="<%=ORSView.BOOK_LIST_CTL%>"> <i
+							class="fa fa-sort-amount-down"></i>Book List
+						</a>
+					</div></li>
+
 				<%-- <li class="nav-item dropdown" style="padding-left: 5px"><a
 					class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
 					role="button" data-toggle="dropdown" aria-haspopup="true"
@@ -250,8 +288,8 @@
 							class="fa fa-user-friends"></i>Employee List</a>
 					</div></li> --%>
 				<%
-					}
-					}
+				}
+				}
 				%>
 				<li class="nav-item dropdown"
 					style="padding-left: 5px; padding-right: 67px"><a
@@ -261,7 +299,7 @@
 					</font></a>
 					<div class="dropdown-menu" aria-labelledby="navbarDropdown">
 						<%
-							if (userLoggedIn) {
+						if (userLoggedIn) {
 						%>
 						<a class="dropdown-item"
 							href="<%=ORSView.LOGIN_CTL%>?operation=<%=LoginCtl.OP_LOG_OUT%>"><i
@@ -274,7 +312,7 @@
 							href="<%=ORSView.JAVA_DOC_VIEW%>"><i class="fa fa-clone"></i>Java
 							Doc </a>
 						<%
-							} else {
+						} else {
 						%>
 						<a class="dropdown-item" href="<%=ORSView.LOGIN_CTL%>"><i
 							class="fa fa-sign-in-alt">Login</i> <a class="dropdown-item"
@@ -282,7 +320,7 @@
 								class="fa fa-registered"></i> User Registration</a>
 					</div></li>
 				<%
-					}
+				}
 				%>
 			</ul>
 		</div>

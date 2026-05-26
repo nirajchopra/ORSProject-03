@@ -1,3 +1,5 @@
+<%@page import="in.co.rays.project_3.util.HTMLUtility"%>
+<%@page import="java.util.HashMap"%>
 <%@page import="in.co.rays.project_3.controller.BookCtl"%>
 <%@page import="in.co.rays.project_3.controller.ProductCtl"%>
 <%@page import="in.co.rays.project_3.util.DataUtility"%>
@@ -139,7 +141,7 @@ i.css {
 								<font color="red" class="pl-sm-5"> <%=ServletUtility.getErrorMessage("bookPrice", request)%></font></br>
 
 
-								<span class="pl-sm-5"><b>ProductCategory</b><span
+								<span class="pl-sm-5"><b>LibraryName</b><span
 									style="color: red;">*</span></span> </br>
 								<div class="col-sm-12">
 									<div class="input-group">
@@ -156,22 +158,30 @@ i.css {
 								</div>
 								<font color="red" class="pl-sm-5"> <%=ServletUtility.getErrorMessage("libraryName", request)%></font></br>
 
-								<span class="pl-sm-5"><b>Status</b> <span
-									style="color: red;">*</span></span></br>
+								<span class="pl-sm-5"><b>Status</b><span
+									style="color: red;">*</span></span> </br>
+
 								<div class="col-sm-12">
 									<div class="input-group">
 										<div class="input-group-prepend">
 											<div class="input-group-text">
-												<i class="fa fa-calendar grey-text" style="font-size: 1rem;"></i>
+												<i class="fa fa-venus-mars grey-text"
+													style="font-size: 1rem;"></i>
 											</div>
 										</div>
-										<input type="text" name="status"
-											class="form-control" placeholder="Status"
-											value="<%=DataUtility.getStringData(dto.getStatus())%>">
-									</div>
+
+										<%
+											HashMap map = new HashMap();
+											map.put("available", "available");
+											map.put("unavailable", "unavailable");
+
+											String htmlList = HTMLUtility.getList("gender", dto.getStatus(), map);
+										%>
+										<%=htmlList%></div>
+
 								</div>
 								<font color="red" class="pl-sm-5"> <%=ServletUtility.getErrorMessage("status", request)%></font></br>
-							</div>
+
 							</br>
 							<%
 								if (dto.getId() != null && dto.getId() > 0) {
